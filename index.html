@@ -1,0 +1,2144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فلاش كاردز الترجمة الصحفية (ألماني → عربي)</title>
+
+  <!-- Google Fonts: Cairo, Tajawal, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================
+       CSS DESIGN TOKENS & THEMES
+       ============================ */
+    :root {
+      --bg: #f4f6fa;
+      --bg-gradient: radial-gradient(circle at top right, #e8f0fe 0%, #f4f6fa 55%, #eef2f7 100%);
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --text-soft: #475569;
+
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --primary-text: #1e40af;
+
+      --success: #059669;
+      --success-soft: #d1fae5;
+      --success-text: #065f46;
+
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --warning-text: #92400e;
+
+      --info: #0284c7;
+      --info-soft: #e0f2fe;
+      --info-text: #075985;
+
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --danger-text: #991b1b;
+
+      --highlight-bg: #fef08a;
+      --highlight-text: #713f12;
+
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.12);
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+
+      --font-ar: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+      --font-de: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-gradient: radial-gradient(circle at top right, #172554 0%, #0b1120 55%, #0f172a 100%);
+      --surface: #131c31;
+      --surface-alt: #1a2640;
+      --surface-hover: #1e2d4a;
+      --border: #263554;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-soft: #cbd5e1;
+
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --primary-text: #93c5fd;
+
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.18);
+      --success-text: #6ee7b7;
+
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.18);
+      --warning-text: #fcd34d;
+
+      --info: #38bdf8;
+      --info-soft: rgba(56, 189, 248, 0.18);
+      --info-text: #7dd3fc;
+
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.18);
+      --danger-text: #fca5a5;
+
+      --highlight-bg: rgba(250, 204, 21, 0.25);
+      --highlight-text: #fde047;
+
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 22px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-ar);
+      background: var(--bg-gradient);
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Strict LTR helper for German content */
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: var(--font-de);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px 56px;
+    }
+
+    /* ============================
+       HEADER & STATS
+       ============================ */
+    .app-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      font-weight: 800;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    .brand-text p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+    }
+
+    .stat-pill .num {
+      font-family: var(--font-de);
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .stat-pill.mastered {
+      background: var(--success-soft);
+      border-color: transparent;
+      color: var(--success-text);
+    }
+    .stat-pill.mastered .num { color: var(--success-text); background: rgba(255,255,255,0.45); }
+
+    .stat-pill.review {
+      background: var(--warning-soft);
+      border-color: transparent;
+      color: var(--warning-text);
+    }
+    .stat-pill.review .num { color: var(--warning-text); background: rgba(255,255,255,0.45); }
+
+    .stat-pill.notebook {
+      background: var(--success-soft);
+      border-color: transparent;
+      color: var(--success-text);
+    }
+    .stat-pill.notebook .num { color: var(--success-text); background: rgba(255,255,255,0.45); }
+
+    .stat-pill.search {
+      background: var(--info-soft);
+      border-color: transparent;
+      color: var(--info-text);
+    }
+    .stat-pill.search .num { color: var(--info-text); background: rgba(255,255,255,0.45); }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-hover);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #2563eb);
+      border-radius: var(--radius-pill);
+      transition: width 0.35s ease;
+    }
+
+    .progress-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      min-width: 78px;
+      text-align: left;
+      font-family: var(--font-de);
+    }
+
+    /* ============================
+       BUTTONS
+       ============================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+      text-decoration: none;
+      min-height: 40px;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success-soft);
+      border-color: transparent;
+      color: var(--success-text);
+    }
+
+    .btn-success.active {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-warning {
+      background: var(--warning-soft);
+      border-color: transparent;
+      color: var(--warning-text);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: transparent;
+      color: var(--danger-text);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      min-height: 34px;
+    }
+
+    .btn-icon {
+      width: 40px;
+      padding: 0;
+    }
+
+    /* ============================
+       TABS
+       ============================ */
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: var(--surface-alt);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    /* ============================
+       FILTERS & SEARCH
+       ============================ */
+    .filters-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .filter-group label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+      background: var(--surface);
+    }
+
+    /* ============================
+       FLASHCARD STUDY VIEW
+       ============================ */
+    .study-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-counter {
+      font-family: var(--font-de);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+    }
+
+    .toggle-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      user-select: none;
+    }
+
+    .toggle-switch input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* 3D Flip Scene */
+    .flashcard-scene {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto 20px;
+      perspective: 1400px;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .card-face.card-back {
+      transform: rotateY(180deg);
+      background: var(--surface);
+      border-top: 4px solid var(--primary);
+    }
+
+    .card-face.card-front {
+      border-top: 4px solid #6366f1;
+    }
+
+    .card-face-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .card-side-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-notebook {
+      background: var(--success-soft);
+      color: var(--success-text);
+    }
+
+    .badge-blank {
+      background: var(--warning-soft);
+      color: var(--warning-text);
+    }
+
+    .badge-search {
+      background: var(--info-soft);
+      color: var(--info-text);
+    }
+
+    .badge-text {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+
+    .badge-mastered {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .front-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 18px;
+      padding: 10px 0;
+    }
+
+    .german-term-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .german-term {
+      font-family: var(--font-de);
+      font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .speak-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--primary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .speak-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      transform: scale(1.06);
+    }
+
+    .context-box {
+      width: 100%;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      text-align: right;
+    }
+
+    .context-box-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .context-sentence {
+      font-family: var(--font-de);
+      font-size: 1.02rem;
+      line-height: 1.65;
+      color: var(--text-soft);
+      text-align: left;
+    }
+
+    .context-sentence mark.kw-highlight {
+      background: var(--highlight-bg);
+      color: var(--highlight-text);
+      padding: 1px 4px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    .back-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 16px;
+      padding: 10px 0;
+    }
+
+    .arabic-translation {
+      font-size: clamp(1.55rem, 3.2vw, 2.3rem);
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.45;
+    }
+
+    .back-de-echo {
+      font-family: var(--font-de);
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .note-box {
+      width: 100%;
+      background: var(--warning-soft);
+      border: 1px solid rgba(217, 119, 6, 0.25);
+      color: var(--warning-text);
+      border-radius: var(--radius-md);
+      padding: 12px 15px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: right;
+      line-height: 1.55;
+    }
+
+    .card-face-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    /* Action Bar below card */
+    .study-controls {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .shortcuts-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: var(--font-de);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    /* ============================
+       MANAGE TABLE VIEW
+       ============================ */
+    .manage-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .manage-toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    tbody tr:hover {
+      background: var(--surface-hover);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .td-de {
+      font-family: var(--font-de);
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text);
+      direction: ltr;
+      text-align: left;
+      max-width: 240px;
+    }
+
+    .td-ar {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--primary);
+      max-width: 220px;
+    }
+
+    .td-actions {
+      white-space: nowrap;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 50px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 {
+      font-size: 1.15rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    /* ============================
+       MODAL
+       ============================ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 580px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 22px 24px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .modal-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-group label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    textarea.form-control {
+      min-height: 74px;
+      resize: vertical;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--text);
+      color: var(--surface);
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 1200;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ============================
+       RESPONSIVE
+       ============================ */
+    @media (max-width: 860px) {
+      .filters-panel {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .app-container { padding: 12px 10px 44px; }
+      .app-header { padding: 15px 14px; }
+      .brand-text h1 { font-size: 1.1rem; }
+      .filters-panel { grid-template-columns: 1fr; }
+      .form-row-2 { grid-template-columns: 1fr; }
+      .card-face { padding: 18px 16px; }
+      .flashcard-inner { min-height: 390px; }
+      .tab-btn { font-size: 0.84rem; padding: 9px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- HEADER & STATS -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">DE</div>
+          <div class="brand-text">
+            <h1>فلاش كاردز الترجمة الصحفية (ألماني ← عربي)</h1>
+            <p>النصوص الثمانية للترجمة الصحفية</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="addCardBtnTop" class="btn btn-primary" type="button">+ إضافة بطاقة جديدة</button>
+          <button id="themeToggleBtn" class="btn btn-icon" type="button" title="تبديل الوضع الليلي/النهاري" aria-label="تبديل الوضع">🌙</button>
+        </div>
+      </div>
+
+      <div class="stats-row" id="statsRow">
+        <span class="stat-pill">إجمالي البطاقات <span class="num" id="statTotal">0</span></span>
+        <span class="stat-pill mastered">تم حفظها <span class="num" id="statMastered">0</span></span>
+        <span class="stat-pill review">للمراجعة <span class="num" id="statReview">0</span></span>
+        <span class="stat-pill notebook">من الكشكول <span class="num" id="statNotebook">0</span></span>
+        <span class="stat-pill search">خارج الكشكول / بحث <span class="num" id="statOutside">0</span></span>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar" aria-label="نسبة الحفظ">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-label" id="progressLabel">0%</span>
+      </div>
+    </header>
+
+    <!-- TABS -->
+    <nav class="tabs-bar" role="tablist">
+      <button class="tab-btn active" id="tabStudyBtn" data-tab="study" role="tab" aria-selected="true" type="button">
+        🗂️ بطاقات المراجعة
+      </button>
+      <button class="tab-btn" id="tabManageBtn" data-tab="manage" role="tab" aria-selected="false" type="button">
+        ⚙️ إدارة الكلمات (تعديل وحذف وإضافة)
+      </button>
+    </nav>
+
+    <!-- FILTERS & SEARCH -->
+    <section class="filters-panel" aria-label="البحث والتصفية">
+      <div class="filter-group">
+        <label for="searchInput">بحث فوري (ألماني، سياق، عربي، ملاحظات)</label>
+        <input type="search" id="searchInput" class="form-control" placeholder="اكتب للبحث..." />
+      </div>
+      <div class="filter-group">
+        <label for="filterText">النص</label>
+        <select id="filterText" class="form-control">
+          <option value="all">الكل (جميع النصوص)</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filterSource">المصدر</label>
+        <select id="filterSource" class="form-control">
+          <option value="all">الكل</option>
+          <option value="notebook">🟢 من الكشكول</option>
+          <option value="blank">🟡 فارغ بالكشكول (بحث)</option>
+          <option value="search">🔵 خارج الكشكول (بحث)</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filterStatus">الحالة</label>
+        <select id="filterStatus" class="form-control">
+          <option value="all">الكل</option>
+          <option value="mastered">تم حفظها ✓</option>
+          <option value="review">قيد المراجعة</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- TAB 1: STUDY MODE -->
+    <main id="studyView">
+      <div class="study-meta-bar">
+        <span class="card-counter" id="cardCounter">0 / 0</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="showTextOnFrontToggle" />
+          <span>إظهار رقم النص على الوجه</span>
+        </label>
+      </div>
+
+      <div id="studyCardContainer">
+        <div class="flashcard-scene">
+          <div class="flashcard-inner" id="flashcardInner" tabindex="0" role="button" aria-label="اضغط لقلب البطاقة">
+            <!-- FRONT -->
+            <div class="card-face card-front">
+              <div class="card-face-header">
+                <span class="card-side-label">الوجه (ألماني)</span>
+                <div class="card-badges" id="frontBadges"></div>
+              </div>
+              <div class="front-body">
+                <div class="german-term-row ltr">
+                  <span class="german-term" id="frontTerm"></span>
+                  <button class="speak-btn" id="speakBtn" type="button" title="استمع للنطق الألماني" aria-label="نطق الكلمة بالألمانية">🔊</button>
+                </div>
+                <div class="context-box">
+                  <span class="context-box-label">السياق من النص:</span>
+                  <div class="context-sentence ltr" id="frontContext"></div>
+                </div>
+              </div>
+              <div class="card-face-footer">اضغط على البطاقة أو زر المسافة (Space) لإظهار الترجمة</div>
+            </div>
+
+            <!-- BACK -->
+            <div class="card-face card-back">
+              <div class="card-face-header">
+                <span class="card-side-label">الظهر (الترجمة العربية)</span>
+                <div class="card-badges" id="backBadges"></div>
+              </div>
+              <div class="back-body">
+                <div class="arabic-translation" id="backArabic"></div>
+                <div class="back-de-echo ltr" id="backGermanEcho"></div>
+                <div class="note-box hidden" id="backNote"></div>
+              </div>
+              <div class="card-face-footer">اضغط على البطاقة للعودة إلى الوجه الألماني</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="study-controls">
+          <div class="controls-row">
+            <button class="btn" id="prevBtn" type="button">السابق →</button>
+            <button class="btn btn-primary" id="flipBtn" type="button">🔄 قلب البطاقة</button>
+            <button class="btn" id="nextBtn" type="button">← التالي</button>
+          </div>
+          <div class="controls-row">
+            <button class="btn btn-success" id="masterToggleBtn" type="button">حفظتها ✓</button>
+            <button class="btn" id="shuffleBtn" type="button">🔀 خلط عشوائي</button>
+            <button class="btn" id="editCurrentBtn" type="button">✏️ تعديل</button>
+            <button class="btn btn-danger" id="deleteCurrentBtn" type="button">🗑️ حذف</button>
+          </div>
+          <div class="shortcuts-hint">
+            اختصارات لوحة المفاتيح: <kbd>Space</kbd> قلب البطاقة · <kbd>→</kbd> السابق · <kbd>←</kbd> التالي · <kbd>M</kbd> تم الحفظ / للمراجعة
+          </div>
+        </div>
+      </div>
+
+      <div id="studyEmptyState" class="empty-state hidden">
+        <h3>لا توجد بطاقات مطابقة للتصفية الحالية</h3>
+        <p>جرّب تغيير خيارات البحث أو الفلترة، أو أضف بطاقة جديدة.</p>
+      </div>
+    </main>
+
+    <!-- TAB 2: MANAGE CRUD VIEW -->
+    <section id="manageView" class="hidden">
+      <div class="manage-toolbar">
+        <div class="manage-toolbar-group">
+          <button id="addCardBtnManage" class="btn btn-primary" type="button">+ إضافة بطاقة جديدة</button>
+          <span class="card-counter" id="manageCount">0 بطاقة</span>
+        </div>
+        <div class="manage-toolbar-group">
+          <button id="exportJsonBtn" class="btn btn-sm" type="button">⬇️ تصدير نسخة احتياطية</button>
+          <button id="importJsonBtn" class="btn btn-sm" type="button">⬆️ استيراد</button>
+          <input type="file" id="importFileInput" accept=".json,application/json" class="hidden" />
+          <button id="resetDataBtn" class="btn btn-sm btn-danger" type="button">↺ إعادة تعيين البيانات الافتراضية</button>
+        </div>
+      </div>
+
+      <div class="table-card" id="manageTableWrap">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>الكلمة / التعبير (ألماني)</th>
+                <th>الترجمة العربية</th>
+                <th>النص</th>
+                <th>المصدر</th>
+                <th>الحالة</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="manageTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="manageEmptyState" class="empty-state hidden">
+        <h3>لا توجد نتائج</h3>
+        <p>لم يتم العثور على بطاقات مطابقة لبحثك أو الفلترة المختارة.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ADD / EDIT MODAL -->
+  <div class="modal-overlay" id="cardModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modalTitle">إضافة بطاقة جديدة</h2>
+        <button class="btn btn-icon btn-sm" id="closeModalBtn" type="button" aria-label="إغلاق">✕</button>
+      </div>
+      <form class="modal-form" id="cardForm">
+        <input type="hidden" id="fieldId" />
+        <div class="field-group">
+          <label for="fieldDe">الكلمة / التعبير بالألماني *</label>
+          <input type="text" id="fieldDe" class="form-control ltr" required placeholder="مثال: die Klimaschutzmaßnahme, -n" />
+        </div>
+        <div class="field-group">
+          <label for="fieldContext">جملة السياق بالألماني *</label>
+          <textarea id="fieldContext" class="form-control ltr" required placeholder="أدخل الجملة الألمانية التي وردت فيها الكلمة..."></textarea>
+        </div>
+        <div class="field-group">
+          <label for="fieldAr">الترجمة العربية *</label>
+          <input type="text" id="fieldAr" class="form-control" required placeholder="مثال: إجراء لحماية المناخ" />
+        </div>
+        <div class="form-row-2">
+          <div class="field-group">
+            <label for="fieldTextNum">رقم النص (1–8 أو مخصص)</label>
+            <input type="number" id="fieldTextNum" class="form-control" min="1" max="99" value="1" required />
+          </div>
+          <div class="field-group">
+            <label for="fieldSource">المصدر</label>
+            <select id="fieldSource" class="form-control">
+              <option value="notebook">🟢 من الكشكول</option>
+              <option value="blank">🟡 بالكشكول بدون ترجمة (بحث)</option>
+              <option value="search">🔵 خارج الكشكول الظاهر (بحث)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="fieldTextTitle">عنوان النص (اختياري — يُملأ تلقائيًا للنصوص 1–8)</label>
+          <input type="text" id="fieldTextTitle" class="form-control" placeholder="عنوان النص بالعربية" />
+        </div>
+        <div class="field-group">
+          <label for="fieldNote">ملاحظة / تلميح (اختياري)</label>
+          <textarea id="fieldNote" class="form-control" placeholder="ملاحظة نحوية، تصريف، أو تنبيه..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" id="cancelModalBtn">إلغاء</button>
+          <button type="submit" class="btn btn-primary" id="saveCardBtn">حفظ البطاقة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =======================================================
+       TEXT TITLES & DEFAULT DATASET (ALL 106 CARDS VERBATIM)
+       ======================================================= */
+    const TEXT_TITLES = {
+      1: "الانتخابات في ألمانيا",
+      2: "الذكرى الـ36 للوحدة الألمانية",
+      3: "فيضانات إسطنبول (+ عواصف إسبانيا)",
+      4: "عواصف ساحل البحر المتوسط (+ فالنسيا 2024)",
+      5: "احتجاجات في أوروبا (+ ألبانيا)",
+      6: "فوز الديمقراطي عبدول السيد في ميشيجان",
+      7: "مؤتمر المناخ العالمي COP31",
+      8: "حريق طريق سريع بالقرب من الجيزة"
+    };
+
+    const DEFAULT_CARDS = [
+      // --- TEXT 1: "الانتخابات في ألمانيا" ---
+      { id: 1, textNum: 1, textTitle: "الانتخابات في ألمانيا", de: "die Parlamentswahl, -en", context: "Die Partei Die Linke hat die Parlaments-Wahl gewonnen.", ar: "الانتخابات البرلمانية", source: "notebook", note: "كلمة مركبة (Parlament + Wahl)." },
+      { id: 2, textNum: 1, textTitle: "الانتخابات في ألمانيا", de: "mit Migrationsgeschichte", context: "Neue Regierungs-Chefin wird wohl eine Frau mit Migrations-Geschichte.", ar: "ذات أصول مهاجرة", source: "notebook", note: "تُكتب في الكشكول die Migrationsgeschichte (Sg.)." },
+      { id: 3, textNum: 1, textTitle: "الانتخابات في ألمانيا", de: "der/die Regierungschef/in", context: "Neue Regierungs-Chefin wird wohl eine Frau mit Migrations-Geschichte.", ar: "رئيس / رئيسة الحكومة (مستشار لديه صلاحيات ومهام)", source: "notebook", note: "" },
+      { id: 4, textNum: 1, textTitle: "الانتخابات في ألمانيا", de: "Regierende Bürgermeister/in", context: "Als Regierende Bürger-Meisterin will ich die Probleme auf dem Wohnungs-Markt lösen.", ar: "العمدة / رئيس(ة) البلدية الحاكم(ة)", source: "notebook", note: "اللقب الرسمي لرئيس حكومة ولاية برلين." },
+      { id: 5, textNum: 1, textTitle: "الانتخابات في ألمانيا", de: "der Bezirk, -e", context: "Die Menschen können Vertreter und Vertreterinnen für das Abgeordneten-Haus und für die einzelnen Bezirke in Berlin wählen.", ar: "دائرة إدارية / حي إداري", source: "notebook", note: "في الكشكول: دوائر إدارية." },
+      { id: 6, textNum: 1, textTitle: "الانتخابات في ألمانيا", de: "der Wohnungsmarkt", context: "Als Regierende Bürger-Meisterin will ich die Probleme auf dem Wohnungs-Markt lösen.", ar: "سوق العقارات / سوق الإسكان", source: "notebook", note: "" },
+      { id: 7, textNum: 1, textTitle: "الانتخابات في ألمانيا", de: "der Platz, ¨-e", context: "Laut Umfrage konkurrieren Linke und CDU um Platz eins.", ar: "مركز / مقعد عمومًا", source: "notebook", note: "قارن بينها وبين Sitz (مقعد سياسي داخل برلمان)." },
+      { id: 8, textNum: 1, textTitle: "الانتخابات في ألمانيا", de: "der Sitz, -e", context: "Mit mindestens 130 Sitzen ist es eines der größten Landesparlamente Deutschlands.", ar: "مقعد سياسي (داخل برلمان)", source: "notebook", note: "تختلف عن Platz." },
+      { id: 9, textNum: 1, textTitle: "الانتخابات في ألمانيا", de: "seine Stimme abgeben (die Stimme/n abgeben)", context: "Rund 2,5 Millionen Menschen können ihre Stimme abgeben.", ar: "يدلي بصوته", source: "notebook", note: "تركيب صحفي ثابت (Kollokation)." },
+      { id: 10, textNum: 1, textTitle: "الانتخابات في ألمانيا", de: "eines der / des (+ Gen.)", context: "Mit mindestens 130 Sitzen ist es eines der größten Landesparlamente Deutschlands.", ar: "أحد / واحد من", source: "notebook", note: "تركيب مضاف إليه يتبعه تفضيل غالبًا." },
+      { id: 11, textNum: 1, textTitle: "الانتخابات في ألمانيا", de: "nicht mehr", context: "Viele Menschen können die Mieten in Berlin nicht mehr bezahlen.", ar: "لم يعد", source: "notebook", note: "تنبيه من ملف النص 1: الأصل يقول in Berlin وليس ألمانيا." },
+      { id: 12, textNum: 1, textTitle: "الانتخابات في ألمانيا", de: "wahrscheinlich / wohl", context: "Neue Regierungs-Chefin wird wohl eine Frau mit Migrations-Geschichte. / Trotzdem wird die Partei wahrscheinlich nicht in dem Bundes-Land regieren.", ar: "من المرجح أن / محتمل", source: "notebook", note: "كلمة Menschen تُترجم حسب السياق (ناخبين / مواطنين) لا «الناس» دائمًا." },
+      { id: 13, textNum: 1, textTitle: "الانتخابات في ألمانيا", de: "das Abgeordnetenhaus", context: "Die Menschen können Vertreter und Vertreterinnen für das Abgeordneten-Haus wählen.", ar: "مجلس النواب (برلمان ولاية برلين)", source: "search", note: "مصطلح سياسي ألماني خاص ببرلين." },
+      { id: 14, textNum: 1, textTitle: "الانتخابات في ألمانيا", de: "die Landtagswahl, -en", context: "Die Partei CDU hat die Landtags-Wahl in dem Bundes-Land Mecklenburg-Vorpommern verloren.", ar: "انتخابات برلمان الولاية", source: "search", note: "" },
+      { id: 15, textNum: 1, textTitle: "الانتخابات في ألمانيا", de: "das Wahllokal, -e", context: "Die Wahllokale sind von 8 bis 18 Uhr geöffnet.", ar: "مركز الاقتراع / لجنة الانتخابات", source: "search", note: "" },
+      { id: 16, textNum: 1, textTitle: "الانتخابات في ألمانيا", de: "die Koalition, -en", context: "Möglich ist eine Koalition von SPD, Linken und Grünen.", ar: "ائتلاف حكومي", source: "search", note: "كما ترد كلمات مهمة أخرى: Umfrage (استطلاع رأي)، konkurrieren um (يتنافس على)." },
+
+      // --- TEXT 2: "الذكرى الـ36 للوحدة الألمانية" ---
+      { id: 17, textNum: 2, textTitle: "الذكرى الـ36 للوحدة الألمانية", de: "die Wiedervereinigung, -en", context: "Der Bundespräsident Frank-Walter Steinmeier hat zum Tag der Deutschen Einheit an die positiven Erfahrungen rund um die Wiedervereinigung erinnert.", ar: "إعادة التوحيد", source: "search", note: "مصطلح تاريخي خاص بتوحيد ألمانيا 1990." },
+      { id: 18, textNum: 2, textTitle: "الذكرى الـ36 للوحدة الألمانية", de: "der Festakt, -e", context: "Zum Festakt kamen zahlreiche Vertreter aus Politik und Gesellschaft zusammen.", ar: "حفل رسمي / مراسم احتفالية", source: "search", note: "" },
+      { id: 19, textNum: 2, textTitle: "الذكرى الـ36 للوحدة الألمانية", de: "der friedliche Wandel", context: "Im Mittelpunkt stand die Erinnerung an den friedlichen Wandel.", ar: "التحول السلمي / التغيير السلمي", source: "search", note: "تعبير محوري في الخطاب السياسي الألماني عن سقوط الجدار." },
+      { id: 20, textNum: 2, textTitle: "الذكرى الـ36 للوحدة الألمانية", de: "sich zusammenschließen (schloss zusammen, hat zusammengeschlossen)", context: "Vor 36 Jahren haben sich die beiden deutschen Staaten DDR und BRD zur Bundes-Republik Deutschland zusammengeschlossen.", ar: "يندمج / يتحد", source: "search", note: "DDR = ألمانيا الشرقية، BRD = ألمانيا الغربية." },
+      { id: 21, textNum: 2, textTitle: "الذكرى الـ36 للوحدة الألمانية", de: "der Gastgeber, -", context: "Gastgeber der diesjährigen Feier ist Bremen.", ar: "الجهة / المدينة / الدولة المضيفة", source: "search", note: "" },
+      { id: 22, textNum: 2, textTitle: "الذكرى الـ36 للوحدة الألمانية", de: "eintreten für (+ Akk.)", context: "...was möglich sei, wenn Menschen Mut zeigten und für Freiheit und Demokratie einträten.", ar: "يدافع عن / يناصر", source: "search", note: "جاءت في صيغة Konjunktiv II (einträten) للنقل غير المباشر." },
+      { id: 23, textNum: 2, textTitle: "الذكرى الـ36 للوحدة الألمانية", de: "die Unsicherheit, -en", context: "Dieses wichtige Signal dürfen wir gerade jetzt in Zeiten von Unsicherheiten nicht vergessen.", ar: "حالة عدم اليقين / التقلبات", source: "search", note: "" },
+      { id: 24, textNum: 2, textTitle: "الذكرى الـ36 للوحدة الألمانية", de: "verurteilen (+ Akk.)", context: "Er verurteilt 'unerträgliche politische Demagogie' und warnt indirekt vor der AfD.", ar: "يدين / يستنكر", source: "search", note: "فعل صحفي متكرر؛ ومعه warnen vor = يحذر من." },
+      { id: 25, textNum: 2, textTitle: "الذكرى الـ36 للوحدة الألمانية", de: "unerträglich", context: "Er verurteilt 'unerträgliche politische Demagogie'.", ar: "لا يُطاق", source: "search", note: "" },
+      { id: 26, textNum: 2, textTitle: "الذكرى الـ36 للوحدة الألمانية", de: "die Demagogie (Sg.)", context: "Er verurteilt 'unerträgliche politische Demagogie'.", ar: "الديماغوجية / التحريض الجماهيري / الخداع السياسي", source: "search", note: "" },
+
+      // --- TEXT 3: "فيضانات إسطنبول (+ عواصف إسبانيا)" ---
+      { id: 27, textNum: 3, textTitle: "فيضانات إسطنبول (+ عواصف إسبانيا)", de: "steigen auf (+ Akk.) (stieg, ist gestiegen)", context: "Nach den heftigen Überschwemmungen in Istanbul und angrenzenden Provinzen ist die Zahl der Todesopfer auf acht gestiegen.", ar: "يرتفع إلى / يصعد إلى", source: "notebook", note: "فعل صحفي متكرر، حرف الجر auf + Akk." },
+      { id: 28, textNum: 3, textTitle: "فيضانات إسطنبول (+ عواصف إسبانيا)", de: "die Stadtverwaltung, -en", context: "Nach Angaben des Katastrophenzentrums AKOM der Istanbuler Stadtverwaltung war vor allem das Gebiet rund um den Bosporus betroffen.", ar: "بلدية (مثل: بلدية إسطنبول / بلدية برلين)", source: "notebook", note: "لاحظ صيغة النسبة المضافة بالـ er (Istanbuler / Berliner)." },
+      { id: 29, textNum: 3, textTitle: "فيضانات إسطنبول (+ عواصف إسبانيا)", de: "das Gebiet, -e", context: "...war vor allem das Gebiet rund um den Bosporus sowie der Norden und die zentralen Teile der europäischen Stadtseite betroffen.", ar: "منطقة", source: "notebook", note: "" },
+      { id: 30, textNum: 3, textTitle: "فيضانات إسطنبول (+ عواصف إسبانيا)", de: "melden (= berichten)", context: "Wie die staatliche Nachrichtenagentur Anadolu meldet, kam es in einigen Stadtteilen zu Erdrutschen.", ar: "تفيد / تعلن", source: "notebook", note: "من أفعال النقل الإخباري المترادفة مع berichten." },
+      { id: 31, textNum: 3, textTitle: "فيضانات إسطنبول (+ عواصف إسبانيا)", de: "verursachen (verursachte, hat verursacht)", context: "Starke Regenfälle haben in der türkischen Stadt Istanbul verheerende Überschwemmungen verursacht.", ar: "يُسبّب", source: "notebook", note: "" },
+      { id: 32, textNum: 3, textTitle: "فيضانات إسطنبول (+ عواصف إسبانيا)", de: "die Überschwemmung, -en", context: "Starke Regenfälle haben in der türkischen Stadt Istanbul verheerende Überschwemmungen verursacht.", ar: "فيضان", source: "search", note: "" },
+      { id: 33, textNum: 3, textTitle: "فيضانات إسطنبول (+ عواصف إسبانيا)", de: "verheerend", context: "Starke Regenfälle haben in der türkischen Stadt Istanbul verheerende Überschwemmungen verursacht.", ar: "مدمّر / كارثي / عارم", source: "search", note: "" },
+      { id: 34, textNum: 3, textTitle: "فيضانات إسطنبول (+ عواصف إسبانيا)", de: "die Niederschlagsmenge, -n", context: "In einigen Stadtteilen Istanbuls wurden seit Mittwochabend die stärksten Niederschlagsmengen seit 1985 gemessen.", ar: "كمية / معدل هطول الأمطار", source: "search", note: "" },
+      { id: 35, textNum: 3, textTitle: "فيضانات إسطنبول (+ عواصف إسبانيا)", de: "der Erdrutsch, ¨-e", context: "...kam es in einigen Stadtteilen zu Erdrutschen.", ar: "انهيار أرضي", source: "search", note: "" },
+      { id: 36, textNum: 3, textTitle: "فيضانات إسطنبول (+ عواصف إسبانيا)", de: "ausfallen (fiel aus, ist ausgefallen)", context: "In einigen Bezirken Istanbuls fiel der Strom aus.", ar: "ينقطع (للتيار الكهربائي)", source: "search", note: "" },
+      { id: 37, textNum: 3, textTitle: "فيضانات إسطنبول (+ عواصف إسبانيا)", de: "umleiten (+ Akk.)", context: "Auch Flugzeuge mussten vom Flughafen Istanbul wegen des Unwetters umgeleitet werden.", ar: "يحوّل مسار (الرحلات/الطائرات)", source: "search", note: "" },
+      { id: 38, textNum: 3, textTitle: "فيضانات إسطنبول (+ عواصف إسبانيا)", de: "streichen (strich, hat gestrichen)", context: "19 Flüge seien gestrichen worden, sagte Gül.", ar: "يُلغي (رحلة جوية)", source: "search", note: "جاءت في صيغة Passiv + Konjunktiv I (seien gestrichen worden)." },
+      { id: 39, textNum: 3, textTitle: "فيضانات إسطنبول (+ عواصف إسبانيا)", de: "das Sturmtief, -s", context: "Ein heftiges Sturmtief hat Straßen und Campingplätze im Südosten Spaniens unter Wasser gesetzt.", ar: "منخفض جوي عاصف / عاصفة جوية شديدة", source: "search", note: "من النص الإضافي Unwetter in Spanien." },
+
+      // --- TEXT 4: "عواصف ساحل البحر المتوسط (+ فالنسيا 2024)" ---
+      { id: 40, textNum: 4, textTitle: "عواصف ساحل البحر المتوسط (+ فالنسيا 2024)", de: "befreien (befreite, hat befreit)", context: "Einsatzkräfte befreiten Dutzende Menschen, die seit dem frühen Morgen... festsaßen.", ar: "ينقذ / يحرر (بحسب السياق)", source: "notebook", note: "في الكشكول: سياقنا ينقذ!" },
+      { id: 41, textNum: 4, textTitle: "عواصف ساحل البحر المتوسط (+ فالنسيا 2024)", de: "das Dutzend, -e (Dutzende Menschen)", context: "Einsatzkräfte befreiten Dutzende Menschen, die seit dem frühen Morgen... festsaßen.", ar: "عشرات الأشخاص", source: "notebook", note: "" },
+      { id: 42, textNum: 4, textTitle: "عواصف ساحل البحر المتوسط (+ فالنسيا 2024)", de: "der frühe Morgen", context: "...die seit dem frühen Morgen unter anderem auf Dächern, in überfluteten Gebäuden oder in Fahrzeugen festsaßen.", ar: "الصباح الباكر", source: "notebook", note: "" },
+      { id: 43, textNum: 4, textTitle: "عواصف ساحل البحر المتوسط (+ فالنسيا 2024)", de: "unter anderem (u.a.)", context: "...unter anderem auf Dächern, in überfluteten Gebäuden oder in Fahrzeugen festsaßen.", ar: "من بينهم / من بينها", source: "notebook", note: "ملاحظة الكشكول: نزوّد كلمة عربية شاملة مثل «أماكن» قبل «من بينها» لسلاسة السياق." },
+      { id: 44, textNum: 4, textTitle: "عواصف ساحل البحر المتوسط (+ فالنسيا 2024)", de: "das Boot, -e", context: "Boote und Hubschrauber kamen bei den Rettungen zum Einsatz.", ar: "قوارب / مراكب", source: "notebook", note: "" },
+      { id: 45, textNum: 4, textTitle: "عواصف ساحل البحر المتوسط (+ فالنسيا 2024)", de: "der Hubschrauber, -", context: "Boote und Hubschrauber kamen bei den Rettungen zum Einsatz.", ar: "مروحيات / هليكوبتر", source: "notebook", note: "" },
+      { id: 46, textNum: 4, textTitle: "عواصف ساحل البحر المتوسط (+ فالنسيا 2024)", de: "zum Einsatz kommen (bei)", context: "Boote und Hubschrauber kamen bei den Rettungen zum Einsatz.", ar: "تدخل في / يُستعان به / تُستخدم في", source: "notebook", note: "تركيب صحفي مهم جدًا يتكرر في أخبار الكوارث." },
+      { id: 47, textNum: 4, textTitle: "عواصف ساحل البحر المتوسط (+ فالنسيا 2024)", de: "die Rettung, -en", context: "Boote und Hubschrauber kamen bei den Rettungen zum Einsatz.", ar: "إنقاذ / عمليات إنقاذ", source: "notebook", note: "" },
+      { id: 48, textNum: 4, textTitle: "عواصف ساحل البحر المتوسط (+ فالنسيا 2024)", de: "die Regionalregierung der Autonomen Gemeinschaft", context: "Die Regionalregierung der Autonomen Gemeinschaft Valencia rief die zweithöchste Notfallstufe aus.", ar: "الحكومة الإقليمية للمجتمع المتمتع بالحكم الذاتي", source: "notebook", note: "" },
+      { id: 49, textNum: 4, textTitle: "عواصف ساحل البحر المتوسط (+ فالنسيا 2024)", de: "ausrufen (rief aus, hat ausgerufen)", context: "Die Regionalregierung der Autonomen Gemeinschaft Valencia rief die zweithöchste Notfallstufe aus.", ar: "يعلن رسميًا", source: "notebook", note: "فعل منفصل يُستخدم مع حالة الطوارئ والإضرابات." },
+      { id: 50, textNum: 4, textTitle: "عواصف ساحل البحر المتوسط (+ فالنسيا 2024)", de: "mehrstündig (Adj.)", context: "...und verhängte eine mehrstündige Ausgangssperre.", ar: "لساعات عديدة / دام لعدة ساعات", source: "notebook", note: "ملاحظة الكشكول: تأتي صفة ونترجمها هكذا في العربية." },
+      { id: 51, textNum: 4, textTitle: "عواصف ساحل البحر المتوسط (+ فالنسيا 2024)", de: "zweithöchst", context: "Die Regionalregierung der Autonomen Gemeinschaft Valencia rief die zweithöchste Notfallstufe aus.", ar: "ثاني أعلى", source: "notebook", note: "تُستخدم كثيرًا مع مستويات الطوارئ والتصنيفات." },
+      { id: 52, textNum: 4, textTitle: "عواصف ساحل البحر المتوسط (+ فالنسيا 2024)", de: "eine Ausgangssperre verhängen", context: "...und verhängte eine mehrstündige Ausgangssperre.", ar: "يفرض حظر تجول", source: "search", note: "تركيب ثابت (Kollokation): verhängen + Ausgangssperre." },
+      { id: 53, textNum: 4, textTitle: "عواصف ساحل البحر المتوسط (+ فالنسيا 2024)", de: "von der Außenwelt abgeschnitten", context: "Mehrere Orte sind wegen der Überschwemmungen jedoch weiterhin von der Außenwelt abgeschnitten.", ar: "معزول عن العالم الخارجي", source: "search", note: "" },
+      { id: 54, textNum: 4, textTitle: "عواصف ساحل البحر المتوسط (+ فالنسيا 2024)", de: "heikel", context: "Besonders heikel war die Lage in Oliva.", ar: "حرج / حساس / خطير", source: "search", note: "" },
+      { id: 55, textNum: 4, textTitle: "عواصف ساحل البحر المتوسط (+ فالنسيا 2024)", de: "der Wolkenbruch, ¨-e", context: "Der Sturm Adam erinnert an die plötzlichen Wolkenbrüche, die Valencia 2024 verwüsteten.", ar: "أمطار غزيرة مفاجئة / سيول عارمة", source: "search", note: "من النص الإضافي فالنسيا 2024؛ ومعه verwüsten = يُدمر." },
+
+      // --- TEXT 5: "احتجاجات في أوروبا (+ ألبانيا)" ---
+      { id: 56, textNum: 5, textTitle: "احتجاجات في أوروبا (+ ألبانيا)", de: "die Entlastung, -en", context: "Die Initiative fordert... Entlastungen bei den Lebenshaltungskosten.", ar: "تخفيف الأعباء / تسهيلات مالية", source: "search", note: "تنبيه: في ملف الترجمة المرفق سقطت كلمة «تخفيف» فظهرت «وأعباء» خطأ، والأصح تخفيف أعباء." },
+      { id: 57, textNum: 5, textTitle: "احتجاجات في أوروبا (+ ألبانيا)", de: "die Lebenshaltungskosten (Pl.)", context: "Mittlerweile sind die dominierenden Themen die hohen Lebenshaltungskosten...", ar: "تكاليف المعيشة", source: "search", note: "" },
+      { id: 58, textNum: 5, textTitle: "احتجاجات في أوروبا (+ ألبانيا)", de: "die Wehrpflicht (Sg.)", context: "...sowie ein Nein zur Wehrpflicht.", ar: "التجنيد الإلزامي / الخدمة العسكرية الإلزامية", source: "search", note: "" },
+      { id: 59, textNum: 5, textTitle: "احتجاجات في أوروبا (+ ألبانيا)", de: "die Kundgebung, -en", context: "Im Anschluss an die Kundgebungen kam es in mehreren Städten zu Ausschreitungen.", ar: "تجمع احتجاجي / مسيرة / مظاهرة", source: "search", note: "" },
+      { id: 60, textNum: 5, textTitle: "احتجاجات في أوروبا (+ ألبانيا)", de: "die Ausschreitungen (Pl.)", context: "Im Anschluss an die Kundgebungen kam es in mehreren Städten zu Ausschreitungen.", ar: "أعمال شغب / اشتباكات عنيفة", source: "search", note: "" },
+      { id: 61, textNum: 5, textTitle: "احتجاجات في أوروبا (+ ألبانيا)", de: "vorläufig festnehmen", context: "In Frankfurt am Main, Hamburg und Berlin wurden mehr als 200 Personen vorläufig festgenommen.", ar: "يحتجز مؤقتًا / يعتقل احترازيًا", source: "search", note: "Passiv شائع في أخبار الاحتجاجات." },
+      { id: 62, textNum: 5, textTitle: "احتجاجات في أوروبا (+ ألبانيا)", de: "mittlerweile", context: "Mittlerweile sind die dominierenden Themen die hohen Lebenshaltungskosten...", ar: "في الوقت الحالي / بحلول الآن", source: "search", note: "" },
+      { id: 63, textNum: 5, textTitle: "احتجاجات في أوروبا (+ ألبانيا)", de: "die Zwangsräumung, -en", context: "In Spanien löste die Zwangsräumung der Wohnung einer 87-jährigen Frau Proteste aus.", ar: "إخلاء قسري (للمسكن)", source: "search", note: "تركيب مع الفعل auslösen = يثير / يشعل احتجاجات." },
+      { id: 64, textNum: 5, textTitle: "احتجاجات في أوروبا (+ ألبانيا)", de: "vorgezogene Neuwahlen (Pl.)", context: "Nachdem im Oktober Maßnahmen zum Mieterschutz im Parlament gescheitert waren, kündigte Ministerpräsident Pedro Sánchez vorgezogene Neuwahlen an.", ar: "انتخابات مبكرة", source: "search", note: "Mieterschutz = حماية المستأجرين." },
+      { id: 65, textNum: 5, textTitle: "احتجاجات في أوروبا (+ ألبانيا)", de: "der Rücktritt, -e", context: "...mittlerweile reichen die Forderungen bis zum Rücktritt der Regierung von Ministerpräsident Edi Rama.", ar: "استقالة (الحكومة)", source: "search", note: "من النص الإضافي ألبانيا؛ تنبيه: الملف المرفق ترجمها «إقالة» والأدق «استقالة»." },
+
+      // --- TEXT 6: "فوز الديمقراطي عبدول السيد في ميشيجان" ---
+      { id: 66, textNum: 6, textTitle: "فوز الديمقراطي عبدول السيد في ميشيجان", de: "der Demokrat, -en", context: "Bei den US-Kongresswahlen hat der Demokrat Abdul El-Sayed im US-Bundesstaat Michigan einen Sitz im Senat gewonnen.", ar: "الديمقراطي", source: "notebook", note: "تتبع تصريف الـ n (N-Deklination)." },
+      { id: 67, textNum: 6, textTitle: "فوز الديمقراطي عبدول السيد في ميشيجان", de: "der Senat", context: "...hat der Demokrat Abdul El-Sayed im US-Bundesstaat Michigan einen Sitz im Senat gewonnen.", ar: "مجلس الشيوخ", source: "notebook", note: "" },
+      { id: 68, textNum: 6, textTitle: "فوز الديمقراطي عبدول السيد في ميشيجان", de: "der Posten, - (Senatsposten)", context: "Demokrat Abdul El-Sayed gewinnt Senatsposten in Michigan.", ar: "مقعد في مجلس / منصب / وظيفة (Senatsposten: مقعد بمجلس الشيوخ عن ولاية...)", source: "notebook", note: "" },
+      { id: 69, textNum: 6, textTitle: "فوز الديمقراطي عبدول السيد في ميشيجان", de: "der/die Senator/in, -en/-nen", context: "Abdul El-Sayed wird der erste muslimische Senator der USA.", ar: "سيناتور / عضو مجلس الشيوخ", source: "notebook", note: "" },
+      { id: 70, textNum: 6, textTitle: "فوز الديمقراطي عبدول السيد في ميشيجان", de: "sich gegen (+ Akk.) stellen", context: "Er gewann die Wahl in Michigan, obwohl sich eine Parteikollegin kurz vor der Wahl gegen ihn gestellt hatte.", ar: "يهاجم / يعارض / يقف ضد", source: "notebook", note: "في الكشكول: يهاجم حد." },
+      { id: 71, textNum: 6, textTitle: "فوز الديمقراطي عبدول السيد في ميشيجان", de: "der/die Parteikollege/-in, -n/-nen", context: "...obwohl sich eine Parteikollegin kurz vor der Wahl gegen ihn gestellt hatte.", ar: "زميل / زميلة في الحزب", source: "notebook", note: "المذكر يتبع تصريف الـ n (N-Deklination)." },
+      { id: 72, textNum: 6, textTitle: "فوز الديمقراطي عبدول السيد في ميشيجان", de: "kurz vor (+ Dat.)", context: "...obwohl sich eine Parteikollegin kurz vor der Wahl gegen ihn gestellt hatte.", ar: "قبل... بوقت قصير / قبيل", source: "notebook", note: "" },
+      { id: 73, textNum: 6, textTitle: "فوز الديمقراطي عبدول السيد في ميشيجان", de: "der US-Kongress, -e", context: "Bei den US-Kongresswahlen hat der Demokrat Abdul El-Sayed... einen Sitz im Senat gewonnen.", ar: "الكونجرس الأمريكي", source: "notebook", note: "" },
+      { id: 74, textNum: 6, textTitle: "فوز الديمقراطي عبدول السيد في ميشيجان", de: "der US-Bundesstaat, -en", context: "...im US-Bundesstaat Michigan...", ar: "ولاية أمريكية", source: "notebook", note: "فرّق في الكشكول بينها وبين das Bundesland, ¨-er = ولاية ألمانية." },
+      { id: 75, textNum: 6, textTitle: "فوز الديمقراطي عبدول السيد في ميشيجان", de: "zurufen (+ Dat.) (rief zu, hat zugerufen)", context: "»Michigan, wir haben es geschafft!«, rief El-Sayed seinen Anhängern in der Wahlkampfzentrale in Detroit zu.", ar: "يهتف لـ / أمام", source: "notebook", note: "مع Dativ للمُخاطَب أو vor + Dat." },
+      { id: 76, textNum: 6, textTitle: "فوز الديمقراطي عبدول السيد في ميشيجان", de: "der/die Anhänger/in, -/-nen", context: "...rief El-Sayed seinen Anhängern in der Wahlkampfzentrale in Detroit zu.", ar: "مؤيد / مناصر", source: "notebook", note: "" },
+      { id: 77, textNum: 6, textTitle: "فوز الديمقراطي عبدول السيد في ميشيجان", de: "der/die Gegner/in, -/-nen", context: "(مضادة لكلمة Anhänger في الكشكول)", ar: "معارض", source: "notebook", note: "مذكورة بالكشكول للمقارنة مع Anhänger." },
+      { id: 78, textNum: 6, textTitle: "فوز الديمقراطي عبدول السيد في ميشيجان", de: "anhängen", context: "(مرتبطة بكلمة Anhänger في الكشكول)", ar: "يعتنق فكرة / يؤيد شخصًا", source: "notebook", note: "" },
+      { id: 79, textNum: 6, textTitle: "فوز الديمقراطي عبدول السيد في ميشيجان", de: "die Wahlkampfzentrale, -n", context: "...rief El-Sayed seinen Anhängern in der Wahlkampfzentrale in Detroit zu.", ar: "مقر الحملة الانتخابية", source: "search", note: "" },
+      { id: 80, textNum: 6, textTitle: "فوز الديمقراطي عبدول السيد في ميشيجان", de: "uneinholbarer Vorsprung", context: "US-Sender berichteten in der Nacht, er habe einen uneinholbaren Vorsprung von rund sechs Prozentpunkten...", ar: "تقدّم بفارق لا يمكن اللحاق به", source: "search", note: "صيغة Konjunktiv I (habe)." },
+      { id: 81, textNum: 6, textTitle: "فوز الديمقراطي عبدول السيد في ميشيجان", de: "islamfeindlich", context: "US-Präsident Donald Trump hatte ihn in der Vergangenheit immer wieder rassistisch und islamfeindlich angegriffen.", ar: "معادٍ للإسلام", source: "search", note: "وكذلك rassistisch = عنصري، Sympathisant = متعاطف، historisch korrupt = فاسد على نحو غير مسبوق." },
+
+      // --- TEXT 7: "مؤتمر المناخ العالمي COP31" ---
+      { id: 82, textNum: 7, textTitle: "مؤتمر المناخ العالمي COP31", de: "beraten über (+ Akk.)", context: "Zwei Wochen lang beraten Delegierte aus rund 200 Staaten über die weiteren Schritte zur Eindämmung der Klimakrise.", ar: "يتشاور / يتباحث بشأن", source: "search", note: "" },
+      { id: 83, textNum: 7, textTitle: "مؤتمر المناخ العالمي COP31", de: "der/die Delegierte, -n", context: "Zwei Wochen lang beraten Delegierte aus rund 200 Staaten...", ar: "مندوب / مبعوث", source: "search", note: "" },
+      { id: 84, textNum: 7, textTitle: "مؤتمر المناخ العالمي COP31", de: "die Eindämmung (Sg.)", context: "...über die weiteren Schritte zur Eindämmung der Klimakrise.", ar: "الحد من / احتواء", source: "search", note: "تتكرر مع الأزمات والأوبئة والتغير المناخي." },
+      { id: 85, textNum: 7, textTitle: "مؤتمر المناخ العالمي COP31", de: "zum Auftakt", context: "Zum Auftakt fordern UN-Generalsekretär António Guterres und der COP-Präsident Murat Kurum rasche Klimaschutzmaßnahmen.", ar: "في مستهل / في افتتاح", source: "search", note: "" },
+      { id: 86, textNum: 7, textTitle: "مؤتمر المناخ العالمي COP31", de: "die Klimaschutzmaßnahme, -n", context: "Zum Auftakt fordern... rasche Klimaschutzmaßnahmen.", ar: "إجراء لحماية المناخ", source: "search", note: "مثال مباشر على Komposita في المحاضرة الأولى!" },
+      { id: 87, textNum: 7, textTitle: "مؤتمر المناخ العالمي COP31", de: "die Emission, -en", context: "Sie müssten schädliche Emissionen rasch senken...", ar: "انبعاث (غازات ضارة)", source: "search", note: "" },
+      { id: 88, textNum: 7, textTitle: "مؤتمر المناخ العالمي COP31", de: "die Abkehr von (+ Dat.)", context: "...sowie die beschlossene Abkehr von Öl, Gas und Kohle beschleunigen.", ar: "التخلي عن / التحول عن", source: "search", note: "" },
+      { id: 89, textNum: 7, textTitle: "مؤتمر المناخ العالمي COP31", de: "beschleunigen (+ Akk.)", context: "...sowie die beschlossene Abkehr von Öl, Gas und Kohle beschleunigen.", ar: "يُسرّع / يُعجّل", source: "search", note: "" },
+      { id: 90, textNum: 7, textTitle: "مؤتمر المناخ العالمي COP31", de: "ausrichten (+ Akk.)", context: "Die Türkei richtet die COP31 gemeinsam mit dem Co-Gastgeber Australien aus.", ar: "يستضيف / ينظم (مؤتمرًا)", source: "search", note: "" },
+      { id: 91, textNum: 7, textTitle: "مؤتمر المناخ العالمي COP31", de: "fungieren als (+ Nom.)", context: "Der australische Klimaminister Chris Bowen, der als Präsident der Verhandlungen der Klimakonferenz fungiert...", ar: "يتولى منصب / يعمل بصفته", source: "search", note: "" },
+      { id: 92, textNum: 7, textTitle: "مؤتمر المناخ العالمي COP31", de: "überschreiten (überschritt, hat überschritten)", context: "...das 1,5-Grad-Ziel werde Experten zufolge zwar überschritten...", ar: "يتجاوز", source: "search", note: "ومعه: Dringlichkeit (الإلحاح)، Solidarität (التضامن)، Entschlossenheit (العزيمة)." },
+
+      // --- TEXT 8: "حريق طريق سريع بالقرب من الجيزة" ---
+      { id: 93, textNum: 8, textTitle: "حريق طريق سريع بالقرب من الجيزة", de: "beziffern auf (+ Akk.) (= schätzen)", context: "Zuvor hatte das Gesundheitsministerium die Opferzahl auf 21 Tote und 15 Verletzte beziffert.", ar: "يُقدّر / يُحصي بـ", source: "notebook", note: "فعل منتظم في تصريفاته (ملاحظة الكشكول)." },
+      { id: 94, textNum: 8, textTitle: "حريق طريق سريع بالقرب من الجيزة", de: "insgesamt", context: "Insgesamt 39 Rettungswagen seien im Einsatz gewesen.", ar: "إجمالًا / إجمالي", source: "notebook", note: "" },
+      { id: 95, textNum: 8, textTitle: "حريق طريق سريع بالقرب من الجيزة", de: "der Rettungswagen, -", context: "Insgesamt 39 Rettungswagen seien im Einsatz gewesen.", ar: "سيارة إسعاف", source: "notebook", note: "" },
+      { id: 96, textNum: 8, textTitle: "حريق طريق سريع بالقرب من الجيزة", de: "im Einsatz sein", context: "Insgesamt 39 Rettungswagen seien im Einsatz gewesen.", ar: "يشارك في عمليات الإنقاذ", source: "notebook", note: "" },
+      { id: 97, textNum: 8, textTitle: "حريق طريق سريع بالقرب من الجيزة", de: "gebracht werden (bringen)", context: "Die Verletzten seien in drei Krankenhäuser gebracht worden.", ar: "نُقلوا / يُنقل (المصابون)", source: "notebook", note: "مبني للمجهول + Konjunktiv I." },
+      { id: 98, textNum: 8, textTitle: "حريق طريق سريع بالقرب من الجيزة", de: "ausbrechen (bricht aus, brach aus, ist ausgebrochen)", context: "Das Ministerium erklärte, der Brand sei oberhalb eines Tunnels ausgebrochen.", ar: "نشب / يندلع فجأة (نيران، حروب، أزمات)", source: "notebook", note: "" },
+      { id: 99, textNum: 8, textTitle: "حريق طريق سريع بالقرب من الجيزة", de: "der Verkehrsunfall, ¨-e", context: "In Ägypten kommt es immer wieder zu schweren Bränden und Verkehrsunfällen.", ar: "حادث مروري / حوادث مرورية", source: "notebook", note: "" },
+      { id: 100, textNum: 8, textTitle: "حريق طريق سريع بالقرب من الجيزة", de: "die Erklärung, -en", context: "Ägyptens Präsident Abdel Fattah al-Sisi sprach den Opfern in einer Erklärung sein Beileid aus.", ar: "بيان رسمي / تصريح", source: "blank", note: "مكتوبة بالكشكول بدون ترجمة." },
+      { id: 101, textNum: 8, textTitle: "حريق طريق سريع بالقرب من الجيزة", de: "aussprechen (spricht aus, sprach aus, hat ausgesprochen)", context: "Ägyptens Präsident Abdel Fattah al-Sisi sprach den Opfern in einer Erklärung sein Beileid aus.", ar: "يُعرب عن / يوجّه (التعازي)", source: "blank", note: "مكتوبة بالكشكول بدون ترجمة؛ تأتي مع Beileid = يعرب عن تعازيه." },
+      { id: 102, textNum: 8, textTitle: "حريق طريق سريع بالقرب من الجيزة", de: "das Beileid (Sg.)", context: "Ägyptens Präsident Abdel Fattah al-Sisi sprach den Opfern in einer Erklärung sein Beileid aus.", ar: "التعازي / المواساة", source: "blank", note: "مكتوبة بالكشكول بدون ترجمة." },
+      { id: 103, textNum: 8, textTitle: "حريق طريق سريع بالقرب من الجيزة", de: "der Rauch (Sg.)", context: "Auf Bildern in den sozialen Medien war zu sehen, wie sich riesige Rauch- und Brandwolken auf der Straße ausbreiteten.", ar: "الدخان", source: "blank", note: "مكتوبة بالكشكول بدون ترجمة." },
+      { id: 104, textNum: 8, textTitle: "حريق طريق سريع بالقرب من الجيزة", de: "die Brandwolke, -n", context: "Auf Bildern in den sozialen Medien war zu sehen, wie sich riesige Rauch- und Brandwolken auf der Straße ausbreiteten.", ar: "سحابة نيران / سحابة دخان الحريق", source: "blank", note: "مكتوبة بالكشكول بدون ترجمة." },
+      { id: 105, textNum: 8, textTitle: "حريق طريق سريع بالقرب من الجيزة", de: "Todesopfer fordern (= töten = umbringen)", context: "Verkehrsunfälle fordern in Ägypten jedes Jahr Tausende Todesopfer.", ar: "يودي بحياة / يحصد أرواح / يُسفر عن قتلى", source: "blank", note: "مكتوبة بالكشكول بدون ترجمة." },
+      { id: 106, textNum: 8, textTitle: "حريق طريق سريع بالقرب من الجيزة", de: "die Missachtung von Verkehrsregeln", context: "Zu den Hauptursachen zählen überhöhte Geschwindigkeit, schlechte Straßenverhältnisse und die Missachtung von Verkehrsregeln.", ar: "عدم احترام / مخالفة قواعد المرور", source: "search", note: "وكذلك Gasflasche = أسطوانة غاز، überhöhte Geschwindigkeit = السرعة الزائدة." }
+    ];
+
+    /* =======================================================
+       STORAGE KEYS & STATE
+       ======================================================= */
+    const STORAGE_KEY_CARDS = "de_ar_press_flashcards_v1";
+    const STORAGE_KEY_MASTERED = "de_ar_press_mastered_v1";
+    const STORAGE_KEY_THEME = "de_ar_press_theme_v1";
+
+    let cards = [];
+    let masteredIds = new Set();
+    let filteredCards = [];
+    let currentIndex = 0;
+    let isFlipped = false;
+    let activeTab = "study";
+    let showTextOnFront = false;
+
+    /* =======================================================
+       DOM REFERENCES
+       ======================================================= */
+    const el = {
+      themeToggleBtn: document.getElementById("themeToggleBtn"),
+      statTotal: document.getElementById("statTotal"),
+      statMastered: document.getElementById("statMastered"),
+      statReview: document.getElementById("statReview"),
+      statNotebook: document.getElementById("statNotebook"),
+      statOutside: document.getElementById("statOutside"),
+      progressFill: document.getElementById("progressFill"),
+      progressLabel: document.getElementById("progressLabel"),
+
+      tabStudyBtn: document.getElementById("tabStudyBtn"),
+      tabManageBtn: document.getElementById("tabManageBtn"),
+      studyView: document.getElementById("studyView"),
+      manageView: document.getElementById("manageView"),
+
+      searchInput: document.getElementById("searchInput"),
+      filterText: document.getElementById("filterText"),
+      filterSource: document.getElementById("filterSource"),
+      filterStatus: document.getElementById("filterStatus"),
+
+      cardCounter: document.getElementById("cardCounter"),
+      showTextOnFrontToggle: document.getElementById("showTextOnFrontToggle"),
+      studyCardContainer: document.getElementById("studyCardContainer"),
+      studyEmptyState: document.getElementById("studyEmptyState"),
+      flashcardInner: document.getElementById("flashcardInner"),
+      frontBadges: document.getElementById("frontBadges"),
+      frontTerm: document.getElementById("frontTerm"),
+      speakBtn: document.getElementById("speakBtn"),
+      frontContext: document.getElementById("frontContext"),
+      backBadges: document.getElementById("backBadges"),
+      backArabic: document.getElementById("backArabic"),
+      backGermanEcho: document.getElementById("backGermanEcho"),
+      backNote: document.getElementById("backNote"),
+
+      prevBtn: document.getElementById("prevBtn"),
+      flipBtn: document.getElementById("flipBtn"),
+      nextBtn: document.getElementById("nextBtn"),
+      masterToggleBtn: document.getElementById("masterToggleBtn"),
+      shuffleBtn: document.getElementById("shuffleBtn"),
+      editCurrentBtn: document.getElementById("editCurrentBtn"),
+      deleteCurrentBtn: document.getElementById("deleteCurrentBtn"),
+
+      manageCount: document.getElementById("manageCount"),
+      manageTableWrap: document.getElementById("manageTableWrap"),
+      manageTableBody: document.getElementById("manageTableBody"),
+      manageEmptyState: document.getElementById("manageEmptyState"),
+      exportJsonBtn: document.getElementById("exportJsonBtn"),
+      importJsonBtn: document.getElementById("importJsonBtn"),
+      importFileInput: document.getElementById("importFileInput"),
+      resetDataBtn: document.getElementById("resetDataBtn"),
+
+      addCardBtnTop: document.getElementById("addCardBtnTop"),
+      addCardBtnManage: document.getElementById("addCardBtnManage"),
+      cardModal: document.getElementById("cardModal"),
+      modalTitle: document.getElementById("modalTitle"),
+      closeModalBtn: document.getElementById("closeModalBtn"),
+      cancelModalBtn: document.getElementById("cancelModalBtn"),
+      cardForm: document.getElementById("cardForm"),
+      fieldId: document.getElementById("fieldId"),
+      fieldDe: document.getElementById("fieldDe"),
+      fieldContext: document.getElementById("fieldContext"),
+      fieldAr: document.getElementById("fieldAr"),
+      fieldTextNum: document.getElementById("fieldTextNum"),
+      fieldSource: document.getElementById("fieldSource"),
+      fieldTextTitle: document.getElementById("fieldTextTitle"),
+      fieldNote: document.getElementById("fieldNote"),
+      toast: document.getElementById("toast")
+    };
+
+    /* =======================================================
+       INITIALIZATION & PERSISTENCE
+       ======================================================= */
+    function loadState() {
+      // Theme
+      const savedTheme = localStorage.getItem(STORAGE_KEY_THEME) || "light";
+      applyTheme(savedTheme);
+
+      // Cards
+      try {
+        const rawCards = localStorage.getItem(STORAGE_KEY_CARDS);
+        if (rawCards) {
+          const parsed = JSON.parse(rawCards);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            cards = parsed;
+          } else {
+            cards = structuredClone(DEFAULT_CARDS);
+          }
+        } else {
+          cards = structuredClone(DEFAULT_CARDS);
+        }
+      } catch {
+        cards = structuredClone(DEFAULT_CARDS);
+      }
+
+      // Mastered IDs
+      try {
+        const rawMastered = localStorage.getItem(STORAGE_KEY_MASTERED);
+        if (rawMastered) {
+          const arr = JSON.parse(rawMastered);
+          masteredIds = new Set(Array.isArray(arr) ? arr : []);
+        }
+      } catch {
+        masteredIds = new Set();
+      }
+    }
+
+    function saveCards() {
+      localStorage.setItem(STORAGE_KEY_CARDS, JSON.stringify(cards));
+    }
+
+    function saveMastered() {
+      localStorage.setItem(STORAGE_KEY_MASTERED, JSON.stringify(Array.from(masteredIds)));
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      el.themeToggleBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+      localStorage.setItem(STORAGE_KEY_THEME, theme);
+    }
+
+    function showToast(msg) {
+      el.toast.textContent = msg;
+      el.toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.toast.classList.remove("show"), 2400);
+    }
+
+    /* =======================================================
+       HELPERS
+       ======================================================= */
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getSourceMeta(source) {
+      if (source === "notebook") {
+        return { label: "🟢 من الكشكول", short: "من الكشكول", cls: "badge-notebook" };
+      }
+      if (source === "blank") {
+        return { label: "🟡 بالكشكول بدون ترجمة (بحث)", short: "فارغ بالكشكول", cls: "badge-blank" };
+      }
+      return { label: "🔵 خارج الكشكول الظاهر (بحث)", short: "خارج الكشكول", cls: "badge-search" };
+    }
+
+    function getTextTitle(card) {
+      if (card.textTitle && card.textTitle.trim()) return card.textTitle.trim();
+      return TEXT_TITLES[card.textNum] || `نص ${card.textNum}`;
+    }
+
+    /**
+     * Highlights the German target keyword inside the context sentence safely.
+     */
+    function highlightKeyword(context, deTerm) {
+      const safeContext = escapeHtml(context || "");
+      if (!context || !deTerm) return safeContext;
+
+      // Clean grammatical markers from deTerm to extract candidate keywords
+      const cleaned = deTerm
+        .replace(/\([^)]*\)/g, " ")
+        .replace(/^(der\/die|der|die|das|sich|ein|eine|einer|zum|zur)\s+/i, "")
+        .split(/[,/=]/)[0]
+        .trim();
+
+      const words = cleaned
+        .split(/\s+/)
+        .map(w => w.replace(/[^a-zA-ZäöüÄÖÜß-]/g, ""))
+        .filter(w => w.length >= 4);
+
+      if (words.length === 0) return safeContext;
+
+      // Try matching full cleaned phrase first, otherwise longest word stem
+      const candidates = [cleaned, ...words.sort((a, b) => b.length - a.length)];
+      for (const cand of candidates) {
+        if (!cand || cand.length < 4) continue;
+        const escapedCand = cand.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const regex = new RegExp(`(${escapedCand}[a-zA-ZäöüÄÖÜß-]*)`, "i");
+        if (regex.test(context)) {
+          return safeContext.replace(regex, '<mark class="kw-highlight">$1</mark>');
+        }
+        // Stem fallback for German inflections (e.g. verb/noun endings)
+        if (cand.length >= 6) {
+          const stem = cand.slice(0, Math.max(5, cand.length - 3)).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          const stemRegex = new RegExp(`(${stem}[a-zA-ZäöüÄÖÜß-]*)`, "i");
+          if (stemRegex.test(context)) {
+            return safeContext.replace(stemRegex, '<mark class="kw-highlight">$1</mark>');
+          }
+        }
+      }
+      return safeContext;
+    }
+
+    function speakGerman(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("متصفحك لا يدعم القراءة الصوتية");
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        // Clean parenthetical hints before speaking
+        const cleanText = text.replace(/\([^)]*\)/g, "").replace(/[,/]/g, " ").trim();
+        const utter = new SpeechSynthesisUtterance(cleanText);
+        utter.lang = "de-DE";
+        utter.rate = 0.9;
+        window.speechSynthesis.speak(utter);
+      } catch {
+        showToast("تعذّر تشغيل النطق الصوتي");
+      }
+    }
+
+    /* =======================================================
+       POPULATE TEXT FILTER & STATS
+       ======================================================= */
+    function populateTextFilter() {
+      const currentVal = el.filterText.value || "all";
+      const nums = Array.from(new Set(cards.map(c => Number(c.textNum)))).sort((a, b) => a - b);
+      el.filterText.innerHTML = `<option value="all">الكل (جميع النصوص)</option>` +
+        nums.map(n => {
+          const sample = cards.find(c => Number(c.textNum) === n);
+          const title = sample ? getTextTitle(sample) : (TEXT_TITLES[n] || "");
+          const shortTitle = title.length > 26 ? title.slice(0, 26) + "…" : title;
+          return `<option value="${n}">النص ${n}: ${escapeHtml(shortTitle)}</option>`;
+        }).join("");
+
+      if (nums.map(String).includes(currentVal) || currentVal === "all") {
+        el.filterText.value = currentVal;
+      } else {
+        el.filterText.value = "all";
+      }
+    }
+
+    function updateStats() {
+      const total = cards.length;
+      const mastered = cards.filter(c => masteredIds.has(c.id)).length;
+      const review = total - mastered;
+      const notebook = cards.filter(c => c.source === "notebook").length;
+      const outside = total - notebook;
+      const pct = total === 0 ? 0 : Math.round((mastered / total) * 100);
+
+      el.statTotal.textContent = total;
+      el.statMastered.textContent = mastered;
+      el.statReview.textContent = review;
+      el.statNotebook.textContent = notebook;
+      el.statOutside.textContent = outside;
+      el.progressFill.style.width = pct + "%";
+      el.progressLabel.textContent = `${pct}% (${mastered}/${total})`;
+    }
+
+    /* =======================================================
+       FILTERING
+       ======================================================= */
+    function applyFilters(resetIndex = false) {
+      const q = el.searchInput.value.trim().toLowerCase();
+      const textVal = el.filterText.value;
+      const srcVal = el.filterSource.value;
+      const statusVal = el.filterStatus.value;
+
+      filteredCards = cards.filter(c => {
+        if (textVal !== "all" && String(c.textNum) !== textVal) return false;
+        if (srcVal !== "all" && c.source !== srcVal) return false;
+        const isMastered = masteredIds.has(c.id);
+        if (statusVal === "mastered" && !isMastered) return false;
+        if (statusVal === "review" && isMastered) return false;
+        if (q) {
+          const hay = `${c.de} ${c.context} ${c.ar} ${c.note || ""} ${getTextTitle(c)}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (resetIndex) {
+        currentIndex = 0;
+        isFlipped = false;
+      } else if (currentIndex >= filteredCards.length) {
+        currentIndex = Math.max(0, filteredCards.length - 1);
+      }
+
+      renderStudyView();
+      renderManageView();
+    }
+
+    /* =======================================================
+       RENDER: STUDY VIEW
+       ======================================================= */
+    function renderStudyView() {
+      const total = filteredCards.length;
+      if (total === 0) {
+        el.cardCounter.textContent = "0 / 0";
+        el.studyCardContainer.classList.add("hidden");
+        el.studyEmptyState.classList.remove("hidden");
+        return;
+      }
+
+      el.studyCardContainer.classList.remove("hidden");
+      el.studyEmptyState.classList.add("hidden");
+
+      const card = filteredCards[currentIndex];
+      const isMastered = masteredIds.has(card.id);
+      const srcMeta = getSourceMeta(card.source);
+      const textLabel = `النص ${card.textNum}: ${getTextTitle(card)}`;
+
+      el.cardCounter.textContent = `${currentIndex + 1} / ${total}`;
+      el.flashcardInner.classList.toggle("is-flipped", isFlipped);
+
+      // Front badges (optional text number)
+      let fBadges = "";
+      if (showTextOnFront) {
+        fBadges += `<span class="badge badge-text">النص ${card.textNum}</span>`;
+      }
+      if (isMastered) {
+        fBadges += `<span class="badge badge-mastered">تم حفظها ✓</span>`;
+      }
+      el.frontBadges.innerHTML = fBadges;
+
+      el.frontTerm.textContent = card.de;
+      el.frontContext.innerHTML = highlightKeyword(card.context, card.de);
+
+      // Back badges & content
+      el.backBadges.innerHTML = `
+        <span class="badge ${srcMeta.cls}">${srcMeta.label}</span>
+        <span class="badge badge-text">${escapeHtml(textLabel)}</span>
+      `;
+      el.backArabic.textContent = card.ar;
+      el.backGermanEcho.textContent = card.de;
+
+      if (card.note && card.note.trim()) {
+        el.backNote.textContent = "💡 ملاحظة: " + card.note.trim();
+        el.backNote.classList.remove("hidden");
+      } else {
+        el.backNote.classList.add("hidden");
+      }
+
+      // Buttons
+      el.prevBtn.disabled = currentIndex === 0;
+      el.nextBtn.disabled = currentIndex >= total - 1;
+      el.masterToggleBtn.classList.toggle("active", isMastered);
+      el.masterToggleBtn.textContent = isMastered ? "تحتاج مراجعة ↺" : "حفظتها ✓";
+    }
+
+    /* =======================================================
+       RENDER: MANAGE TABLE VIEW
+       ======================================================= */
+    function renderManageView() {
+      const total = filteredCards.length;
+      el.manageCount.textContent = `${total} بطاقة`;
+
+      if (total === 0) {
+        el.manageTableWrap.classList.add("hidden");
+        el.manageEmptyState.classList.remove("hidden");
+        return;
+      }
+
+      el.manageTableWrap.classList.remove("hidden");
+      el.manageEmptyState.classList.add("hidden");
+
+      el.manageTableBody.innerHTML = filteredCards.map((c, idx) => {
+        const isMastered = masteredIds.has(c.id);
+        const srcMeta = getSourceMeta(c.source);
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td class="td-de">${escapeHtml(c.de)}</td>
+            <td class="td-ar">${escapeHtml(c.ar)}</td>
+            <td><span class="badge badge-text">النص ${c.textNum}</span></td>
+            <td><span class="badge ${srcMeta.cls}">${srcMeta.short}</span></td>
+            <td>
+              <button class="btn btn-sm ${isMastered ? "btn-success active" : "btn-warning"}" data-action="toggle-master" data-id="${c.id}" type="button">
+                ${isMastered ? "محفوظة ✓" : "مراجعة"}
+              </button>
+            </td>
+            <td>
+              <div class="td-actions">
+                <button class="btn btn-sm" data-action="edit" data-id="${c.id}" type="button" title="تعديل">✏️</button>
+                <button class="btn btn-sm btn-danger" data-action="delete" data-id="${c.id}" type="button" title="حذف">🗑️</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    /* =======================================================
+       ACTIONS
+       ======================================================= */
+    function switchTab(tab) {
+      activeTab = tab;
+      const isStudy = tab === "study";
+      el.tabStudyBtn.classList.toggle("active", isStudy);
+      el.tabManageBtn.classList.toggle("active", !isStudy);
+      el.tabStudyBtn.setAttribute("aria-selected", String(isStudy));
+      el.tabManageBtn.setAttribute("aria-selected", String(!isStudy));
+      el.studyView.classList.toggle("hidden", !isStudy);
+      el.manageView.classList.toggle("hidden", isStudy);
+    }
+
+    function flipCard() {
+      if (filteredCards.length === 0) return;
+      isFlipped = !isFlipped;
+      el.flashcardInner.classList.toggle("is-flipped", isFlipped);
+    }
+
+    function goPrev() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        isFlipped = false;
+        renderStudyView();
+      }
+    }
+
+    function goNext() {
+      if (currentIndex < filteredCards.length - 1) {
+        currentIndex++;
+        isFlipped = false;
+        renderStudyView();
+      }
+    }
+
+    function toggleMasterById(id) {
+      if (masteredIds.has(id)) {
+        masteredIds.delete(id);
+        showToast("أُعيدت البطاقة للمراجعة");
+      } else {
+        masteredIds.add(id);
+        showToast("أحسنت! تم حفظ البطاقة ✓");
+      }
+      saveMastered();
+      updateStats();
+      applyFilters(false);
+    }
+
+    function shuffleFiltered() {
+      if (filteredCards.length < 2) return;
+      for (let i = filteredCards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [filteredCards[i], filteredCards[j]] = [filteredCards[j], filteredCards[i]];
+      }
+      currentIndex = 0;
+      isFlipped = false;
+      renderStudyView();
+      showToast("تم خلط البطاقات عشوائيًا 🔀");
+    }
+
+    function deleteCardById(id) {
+      const target = cards.find(c => c.id === id);
+      if (!target) return;
+      const ok = window.confirm(`هل أنت متأكد من حذف البطاقة:\n"${target.de}" ؟`);
+      if (!ok) return;
+
+      cards = cards.filter(c => c.id !== id);
+      masteredIds.delete(id);
+      saveCards();
+      saveMastered();
+      populateTextFilter();
+      updateStats();
+      applyFilters(false);
+      showToast("تم حذف البطاقة");
+    }
+
+    /* =======================================================
+       MODAL (ADD / EDIT)
+       ======================================================= */
+    function openAddModal() {
+      el.modalTitle.textContent = "إضافة بطاقة جديدة";
+      el.fieldId.value = "";
+      el.fieldDe.value = "";
+      el.fieldContext.value = "";
+      el.fieldAr.value = "";
+      el.fieldTextNum.value = el.filterText.value !== "all" ? el.filterText.value : "1";
+      el.fieldSource.value = "notebook";
+      el.fieldTextTitle.value = TEXT_TITLES[Number(el.fieldTextNum.value)] || "";
+      el.fieldNote.value = "";
+      el.cardModal.classList.add("open");
+      setTimeout(() => el.fieldDe.focus(), 60);
+    }
+
+    function openEditModal(id) {
+      const card = cards.find(c => c.id === id);
+      if (!card) return;
+      el.modalTitle.textContent = "تعديل البطاقة";
+      el.fieldId.value = String(card.id);
+      el.fieldDe.value = card.de;
+      el.fieldContext.value = card.context;
+      el.fieldAr.value = card.ar;
+      el.fieldTextNum.value = String(card.textNum);
+      el.fieldSource.value = card.source;
+      el.fieldTextTitle.value = getTextTitle(card);
+      el.fieldNote.value = card.note || "";
+      el.cardModal.classList.add("open");
+      setTimeout(() => el.fieldDe.focus(), 60);
+    }
+
+    function closeModal() {
+      el.cardModal.classList.remove("open");
+    }
+
+    function handleSaveForm(e) {
+      e.preventDefault();
+      const idVal = el.fieldId.value.trim();
+      const textNum = Math.max(1, parseInt(el.fieldTextNum.value, 10) || 1);
+      const customTitle = el.fieldTextTitle.value.trim();
+      const payload = {
+        textNum,
+        textTitle: customTitle || TEXT_TITLES[textNum] || `نص ${textNum}`,
+        de: el.fieldDe.value.trim(),
+        context: el.fieldContext.value.trim(),
+        ar: el.fieldAr.value.trim(),
+        source: el.fieldSource.value,
+        note: el.fieldNote.value.trim()
+      };
+
+      if (!payload.de || !payload.context || !payload.ar) return;
+
+      if (idVal) {
+        const numId = Number(idVal);
+        const idx = cards.findIndex(c => c.id === numId);
+        if (idx !== -1) {
+          cards[idx] = { ...cards[idx], ...payload };
+          showToast("تم تحديث البطاقة ✓");
+        }
+      } else {
+        const maxId = cards.reduce((m, c) => Math.max(m, Number(c.id) || 0), 0);
+        const newCard = { id: maxId + 1, ...payload };
+        cards.unshift(newCard);
+        currentIndex = 0;
+        isFlipped = false;
+        showToast("تمت إضافة البطاقة الجديدة ✓");
+      }
+
+      saveCards();
+      populateTextFilter();
+      updateStats();
+      applyFilters(false);
+      closeModal();
+    }
+
+    /* =======================================================
+       EXPORT / IMPORT / RESET
+       ======================================================= */
+    function exportJson() {
+      const data = {
+        exportedAt: new Date().toISOString(),
+        cards,
+        masteredIds: Array.from(masteredIds)
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "german-arabic-flashcards-backup.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("تم تصدير النسخة الاحتياطية ⬇️");
+    }
+
+    function importJsonFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          const incomingCards = Array.isArray(parsed) ? parsed : parsed.cards;
+          if (!Array.isArray(incomingCards) || incomingCards.length === 0) {
+            throw new Error("invalid");
+          }
+          cards = incomingCards.map((c, i) => ({
+            id: Number(c.id) || (i + 1),
+            textNum: Number(c.textNum) || 1,
+            textTitle: c.textTitle || TEXT_TITLES[Number(c.textNum) || 1] || "",
+            de: String(c.de || ""),
+            context: String(c.context || ""),
+            ar: String(c.ar || ""),
+            source: ["notebook", "blank", "search"].includes(c.source) ? c.source : "search",
+            note: String(c.note || "")
+          }));
+          if (Array.isArray(parsed.masteredIds)) {
+            masteredIds = new Set(parsed.masteredIds.map(Number));
+          }
+          saveCards();
+          saveMastered();
+          populateTextFilter();
+          updateStats();
+          applyFilters(true);
+          showToast(`تم استيراد ${cards.length} بطاقة بنجاح ⬆️`);
+        } catch {
+          showToast("ملف JSON غير صالح للاستيراد");
+        }
+      };
+      reader.readAsText(file, "utf-8");
+    }
+
+    function resetDefaults() {
+      const ok = window.confirm("هل تريد إعادة تعيين جميع البطاقات وحالة الحفظ إلى البيانات الافتراضية (106 بطاقة)؟");
+      if (!ok) return;
+      cards = structuredClone(DEFAULT_CARDS);
+      masteredIds = new Set();
+      saveCards();
+      saveMastered();
+      el.searchInput.value = "";
+      el.filterText.value = "all";
+      el.filterSource.value = "all";
+      el.filterStatus.value = "all";
+      populateTextFilter();
+      updateStats();
+      applyFilters(true);
+      showToast("تمت إعادة تعيين البيانات الافتراضية ↺");
+    }
+
+    /* =======================================================
+       EVENT LISTENERS
+       ======================================================= */
+    el.themeToggleBtn.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    el.tabStudyBtn.addEventListener("click", () => switchTab("study"));
+    el.tabManageBtn.addEventListener("click", () => switchTab("manage"));
+
+    el.searchInput.addEventListener("input", () => applyFilters(true));
+    el.filterText.addEventListener("change", () => applyFilters(true));
+    el.filterSource.addEventListener("change", () => applyFilters(true));
+    el.filterStatus.addEventListener("change", () => applyFilters(true));
+
+    el.showTextOnFrontToggle.addEventListener("change", () => {
+      showTextOnFront = el.showTextOnFrontToggle.checked;
+      renderStudyView();
+    });
+
+    el.flashcardInner.addEventListener("click", (e) => {
+      if (e.target.closest("#speakBtn")) return;
+      flipCard();
+    });
+
+    el.speakBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const card = filteredCards[currentIndex];
+      if (card) speakGerman(card.de);
+    });
+
+    el.flipBtn.addEventListener("click", flipCard);
+    el.prevBtn.addEventListener("click", goPrev);
+    el.nextBtn.addEventListener("click", goNext);
+    el.shuffleBtn.addEventListener("click", shuffleFiltered);
+
+    el.masterToggleBtn.addEventListener("click", () => {
+      const card = filteredCards[currentIndex];
+      if (card) toggleMasterById(card.id);
+    });
+
+    el.editCurrentBtn.addEventListener("click", () => {
+      const card = filteredCards[currentIndex];
+      if (card) openEditModal(card.id);
+    });
+
+    el.deleteCurrentBtn.addEventListener("click", () => {
+      const card = filteredCards[currentIndex];
+      if (card) deleteCardById(card.id);
+    });
+
+    el.manageTableBody.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const id = Number(btn.getAttribute("data-id"));
+      const action = btn.getAttribute("data-action");
+      if (action === "toggle-master") toggleMasterById(id);
+      if (action === "edit") openEditModal(id);
+      if (action === "delete") deleteCardById(id);
+    });
+
+    el.addCardBtnTop.addEventListener("click", openAddModal);
+    el.addCardBtnManage.addEventListener("click", openAddModal);
+    el.closeModalBtn.addEventListener("click", closeModal);
+    el.cancelModalBtn.addEventListener("click", closeModal);
+    el.cardModal.addEventListener("click", (e) => {
+      if (e.target === el.cardModal) closeModal();
+    });
+    el.cardForm.addEventListener("submit", handleSaveForm);
+
+    el.fieldTextNum.addEventListener("change", () => {
+      const n = Number(el.fieldTextNum.value);
+      if (!el.fieldTextTitle.value.trim() && TEXT_TITLES[n]) {
+        el.fieldTextTitle.value = TEXT_TITLES[n];
+      }
+    });
+
+    el.exportJsonBtn.addEventListener("click", exportJson);
+    el.importJsonBtn.addEventListener("click", () => el.importFileInput.click());
+    el.importFileInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      importJsonFile(file);
+      el.importFileInput.value = "";
+    });
+    el.resetDataBtn.addEventListener("click", resetDefaults);
+
+    // Keyboard Shortcuts (only when not typing in inputs & modal closed)
+    document.addEventListener("keydown", (e) => {
+      if (el.cardModal.classList.contains("open")) {
+        if (e.key === "Escape") closeModal();
+        return;
+      }
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (activeTab !== "study") return;
+
+      if (e.code === "Space") {
+        e.preventDefault();
+        flipCard();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        goNext();
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        goPrev();
+      } else if (e.key.toLowerCase() === "m") {
+        e.preventDefault();
+        const card = filteredCards[currentIndex];
+        if (card) toggleMasterById(card.id);
+      }
+    });
+
+    /* =======================================================
+       BOOT
+       ======================================================= */
+    loadState();
+    populateTextFilter();
+    updateStats();
+    applyFilters(true);
+  </script>
+</body>
+</html>
